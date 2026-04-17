@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distorted Memory - A Novel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Garamond', serif;
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a0a2e 50%, #16213e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background elements */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.5; }
+            50% { transform: translateY(-50px) translateX(30px); opacity: 0.1; }
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 4em;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(100, 200, 255, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #64c8ff, transparent);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #b0b0b0;
+            letter-spacing: 2px;
+            margin-top: 30px;
+            font-style: italic;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Story Section */
+        .story-container {
+            background: rgba(20, 20, 35, 0.7);
+            border: 1px solid rgba(100, 200, 255, 0.2);
+            border-radius: 10px;
+            padding: 50px;
+            margin-bottom: 60px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1.4s ease-out;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(100, 200, 255, 0.5), transparent);
+        }
+
+        .story-content {
+            line-height: 1.9;
+            font-size: 1.1em;
+            color: #d0d0d0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .story-content p {
+            margin-bottom: 25px;
+            text-align: justify;
+            text-indent: 2em;
+            transition: all 0.3s ease;
+        }
+
+        .story-content p:hover {
+            color: #e8e8e8;
+            transform: translateX(5px);
+        }
+
+        /* Key themes section */
+        .themes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+            margin-bottom: 60px;
+        }
+
+        .theme-card {
+            background: rgba(30, 30, 50, 0.6);
+            padding: 30px;
+            border-left: 3px solid #64c8ff;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1.6s ease-out;
+            cursor: pointer;
+        }
+
+        .theme-card:hover {
+            background: rgba(50, 50, 80, 0.8);
+            border-left-color: #ff64c8;
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(100, 200, 255, 0.2);
+        }
+
+        .theme-card h3 {
+            color: #64c8ff;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            letter-spacing: 1px;
+        }
+
+        .theme-card p {
+            font-size: 0.95em;
+            color: #b0b0c0;
+            line-height: 1.6;
+        }
+
+        /* Quote section */
+        .quote-section {
+            text-align: center;
+            margin: 80px 0;
+            padding: 50px;
+            background: radial-gradient(ellipse at center, rgba(100, 200, 255, 0.1) 0%, transparent 70%);
+            border-radius: 10px;
+            animation: fadeInUp 1.8s ease-out;
+        }
+
+        .quote {
+            font-size: 1.8em;
+            font-style: italic;
+            color: #64c8ff;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(100, 200, 255, 0.2);
+        }
+
+        .quote::before,
+        .quote::after {
+            content: '"';
+            color: #64c8ff;
+            opacity: 0.3;
+            font-size: 2em;
+        }
+
+        .quote-author {
+            color: #90b0d0;
+            font-size: 1.1em;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #808090;
+            font-size: 0.95em;
+            letter-spacing: 2px;
+            border-top: 1px solid rgba(100, 200, 255, 0.1);
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .story-container {
+                padding: 30px;
+            }
+
+            .story-content p {
+                text-align: left;
+                text-indent: 1em;
+            }
+
+            main {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <main>
+        <header>
+            <h1>DISTORTED MEMORY</h1>
+            <p class="subtitle">A Tale of Sacrifice and Oblivion</p>
+        </header>
+
+        <section class="story-container">
+            <div class="story-content">
+                <p>In a world touched by magic, a boy experienced the cruelest of fates. When a natural disaster claimed his family, he found refuge with his father's old friend—a family that held the key to his new life. Yet fate would not show mercy twice.</p>
+
+                <p>When disaster struck again, the boy discovered an extraordinary power: the ability to revert catastrophe by returning memories to the past. But uncovering this gift revealed a terrible truth—the family's brother harbored dark secrets that threatened everything. To save them all, the boy made an unthinkable choice: he sacrificed his own identity to undo the timeline's damage.</p>
+
+                <p>The price was absolute. No one remembered him. Not even his blood mother. Not even his own sister. He grew up in silence, learning to speak and read from fragmentary memories of a life that no longer belonged to him. When his sister married, he felt compelled to witness the moment, hoping somehow to be seen. They heard his name and nearly recognized him—but doubt clouded their faces. Reality-altering events left no evidence. No proof. Only the hollow weight of truth that no one would believe.</p>
+
+                <p>So the boy walked away, becoming nameless in the world he had saved. Yet in the shadows, one soul remembered: the villain whose darkness he had erased from the timeline. In that final moment, the boy received what he could never expect—gratitude from the one person who knew the true cost of his sacrifice.</p>
+            </div>
+        </section>
+
+        <section class="themes">
+            <div class="theme-card">
+                <h3>Identity</h3>
+                <p>To save everyone, one must become no one. The paradox of sacrifice that strips away the self.</p>
+            </div>
+            <div class="theme-card">
+                <h3>Memory</h3>
+                <p>Memories are fragile threads connecting us to existence. What are we without them?</p>
+            </div>
+            <div class="theme-card">
+                <h3>Sacrifice</h3>
+                <p>Some heroism comes without recognition, without reward—only the weight of solitude.</p>
+            </div>
+            <div class="theme-card">
+                <h3>Loneliness</h3>
+                <p>Invisible to the world you saved, forever an outsider in your own life.</p>
+            </div>
+        </section>
+
+        <section class="quote-section">
+            <div class="quote">
+                No one remembered the boy.<br>
+                Yet someone always knew.
+            </div>
+            <div class="quote-author">— A Distorted Memory</div>
+        </section>
+
+        <footer>
+            <p>An original work of speculative fiction</p>
+            <p>~ The Boy Who Became No One ~</p>
+        </footer>
+    </main>
+
+    <script>
+        // Create floating particles in background
+        const bgAnimation = document.getElementById('bgAnimation');
+        
+        function createParticles() {
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 150 + 50 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 20 + 20) + 's';
+                bgAnimation.appendChild(particle);
+            }
+        }
+        
+        createParticles();
+
+        // Add interactive scroll effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            bgAnimation.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+    </script>
+</body>
+</html>
